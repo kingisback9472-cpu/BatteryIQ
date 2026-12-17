@@ -1,0 +1,48 @@
+import pandas as pd
+from pathlib import Path
+
+# Load dataset
+ev_df = pd.read_csv(
+    "data/processed/india_ev_range_cleaned.csv"
+)
+
+ev_fe = ev_df.copy()
+
+# Feature 1: Battery capacity per 100 kg
+ev_fe["battery_capacity_per_100kg"] = (
+    ev_fe["battery_capacity_kWh"]
+    / ev_fe["vehicle_weight_kg"]
+    * 100
+)
+
+# Feature 2: Motor power-to-weight ratio
+ev_fe["motor_power_to_weight"] = (
+    ev_fe["motor_power_kW"]
+    / ev_fe["vehicle_weight_kg"]
+)
+
+print("===== FEATURE VARIATION CHECK =====")
+
+for column in [
+    "battery_capacity_per_100kg",
+    "motor_power_to_weight"
+]:
+    print("\nFeature:", column)
+    print("Unique values:", ev_fe[column].nunique())
+    print("Minimum:", ev_fe[column].min())
+    print("Maximum:", ev_fe[column].max())
+    print("Standard deviation:", ev_fe[column].std())
+
+# Save improved dataset
+output_folder = Path(
+    "data/processed/feature_engineered"
+)
+output_folder.mkdir(parents=True, exist_ok=True)
+
+ev_fe.to_csv(
+    output_folder / "EV_feature_engineered_initial.csv",
+    index=False
+)
+
+print("\nFeature variation check completed!")
+print("Improved dataset saved!")

@@ -1,0 +1,50 @@
+import pandas as pd
+from pathlib import Path
+
+# Load NASA dataset
+df = pd.read_csv(
+    "data/processed/NASA_combined.csv"
+)
+
+nasa_fe = df.copy()
+
+# Feature 1: Temperature difference
+nasa_fe["temperature_difference"] = (
+    nasa_fe["temperature_max"]
+    - nasa_fe["temperature_mean"]
+)
+
+# Feature 2: Voltage difference
+nasa_fe["voltage_difference"] = (
+    nasa_fe["voltage_max"]
+    - nasa_fe["voltage_min"]
+)
+
+print("===== NASA ENGINEERED FEATURES =====")
+
+print(
+    nasa_fe[
+        [
+            "temperature_difference",
+            "voltage_difference"
+        ]
+    ].describe()
+)
+
+# Save engineered NASA dataset
+output_folder = Path(
+    "data/processed/feature_engineered"
+)
+
+output_folder.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+nasa_fe.to_csv(
+    output_folder / "NASA_feature_engineered_initial.csv",
+    index=False
+)
+
+print("\nNASA feature engineering completed!")
+print("Dataset saved successfully!")

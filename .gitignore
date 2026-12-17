@@ -1,0 +1,18 @@
+﻿.venv/
+.venv313/
+__pycache__/
+*.py[cod]
+.env
+*.log
+.vscode/
+.idea/
+.DS_Store
+
+# Training datasets
+/data/
+
+# Ignore all model files
+/models/*.pkl
+
+# Allow only the final NASA model
+!/models/BATTERYIQ_NASA_SOH_Model.pkl

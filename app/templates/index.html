@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BATTERYIQ - Intelligent EV Battery Health and Range Prediction">
+    <title>BATTERYIQ | EV Intelligence Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>BATTERY<span>IQ</span></h2>
+                <p>EV INTELLIGENCE</p>
+            </div>
+            <button type="button" class="mobile-menu-button" id="mobile-menu-button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="main-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation" id="main-navigation">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    Dashboard
+                </a>
+                <a href="#battery-health" class="nav-link" data-page="battery-health">
+                    Battery Health
+                </a>
+                <a href="#ev-range" class="nav-link" data-page="ev-range">
+                    EV Range
+                </a>
+                <a href="#about" class="nav-link" data-page="about">
+                    About Project
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>BATTERYIQ</p>
+                <span>EV Intelligence Platform</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">BATTERY INTELLIGENCE PLATFORM</p>
+                    <h1 id="page-title">Dashboard Overview</h1>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Prediction System
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section class="page-section" data-page-section="dashboard">
+
+                <section class="welcome-section">
+                    <h2>Welcome to BATTERYIQ</h2>
+                    <p>
+                        Intelligent battery health analysis and electric vehicle
+                        driving range prediction.
+                    </p>
+                </section>
+                <section class="summary-grid">
+
+                    <article class="summary-card">
+                        <p>TRAINED ML MODELS</p>
+                        <h2>02</h2>
+                        <span>NASA SOH + EV Range</span>
+                    </article>
+
+                    <article class="summary-card">
+                        <p>BATTERY DATASET</p>
+                        <h2>NASA</h2>
+                        <span>Lithium-ion degradation data</span>
+                    </article>
+
+                    <article class="summary-card">
+                        <p>EV RANGE DATASET</p>
+                        <h2>INDIA EV</h2>
+                        <span>Real-world range estimation dataset</span>
+                    </article>
+
+                </section>
+                <!-- MODEL PERFORMANCE SECTION -->
+
+                <section class="performance-section">
+
+                    <div class="section-heading">
+                        <p class="eyebrow">MODEL ANALYTICS</p>
+                        <h2>Machine Learning Performance</h2>
+                        <p>Evaluation results from the final trained models.</p>
+                    </div>
+
+                    <div class="performance-grid">
+
+                        <article class="performance-card">
+                            <p class="card-label">NASA BATTERY SOH MODEL</p>
+                            <h3>Gradient Boosting Regressor</h3>
+
+                            <div class="metric-item">
+                                <span>R² Score</span>
+                                <strong>0.8688</strong>
+                            </div>
+
+                            <div class="metric-item">
+                                <span>MAE</span>
+                                <strong>3.2587</strong>
+                            </div>
+
+                            <div class="metric-item">
+                                <span>RMSE</span>
+                                <strong>3.6662</strong>
+                            </div>
+                        </article>
+
+                        <article class="performance-card">
+                            <p class="card-label">INDIA EV RANGE MODEL</p>
+                            <h3>Random Forest Regressor</h3>
+
+                            <div class="metric-item">
+                                <span>R² Score</span>
+                                <strong>0.8383</strong>
+                            </div>
+
+                            <div class="metric-item">
+                                <span>MAE</span>
+                                <strong>38.8096 km</strong>
+                            </div>
+
+                            <div class="metric-item">
+                                <span>RMSE</span>
+                                <strong>54.9981 km</strong>
+                            </div>
+                        </article>
+
+                    </div>
+                    <!-- MODEL PERFORMANCE CHARTS -->
+
+                    <div class="charts-grid">
+
+                        <article class="chart-card">
+                            <p class="card-label">MODEL ACCURACY</p>
+                            <h3>R² Score Comparison</h3>
+                            <div class="chart-container">
+                                <canvas id="r2Chart"></canvas>
+                            </div>
+                        </article>
+
+                        <article class="chart-card">
+                            <p class="card-label">NASA MODEL</p>
+                            <h3>SOH Prediction Errors</h3>
+                            <div class="chart-container">
+                                <canvas id="nasaErrorChart"></canvas>
+                            </div>
+                        </article>
+
+                        <article class="chart-card">
+                            <p class="card-label">EV MODEL</p>
+                            <h3>Range Prediction Errors</h3>
+                            <div class="chart-container">
+                                <canvas id="evErrorChart"></canvas>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- END MODEL PERFORMANCE CHARTS -->
+
+                </section>
+
+                <!-- END MODEL PERFORMANCE SECTION -->
+                <section class="prediction-grid">
+
+                    <article class="prediction-card">
+                        <p class="card-label">BATTERY HEALTH</p>
+                        <h2>SOH Prediction</h2>
+                        <p>
+                            Estimate battery State of Health using NASA
+                            battery degradation data.
+                        </p>
+                        <button type="button" data-navigate="battery-health">
+                            Explore Battery Health
+                        </button>
+                    </article>
+
+                    <article class="prediction-card">
+                        <p class="card-label">DRIVING RANGE</p>
+                        <h2>EV Range Prediction</h2>
+                        <p>
+                            Estimate electric vehicle driving range using
+                            vehicle and driving conditions.
+                        </p>
+                        <button type="button" data-navigate="ev-range">
+                            Explore EV Range
+                        </button>
+                    </article>
+
+                </section>
+            </section>
+
+            <!-- Battery Health Page -->
+            <!-- Battery Health Page -->
+            <section class="page-section" data-page-section="battery-health">
+
+                <section class="welcome-section">
+                    <p class="eyebrow">BATTERY ANALYTICS</p>
+                    <h2>Battery Health Analysis</h2>
+                    <p>
+                        Analyze battery State of Health using the trained
+                        NASA battery degradation model.
+                    </p>
+                </section>
+
+                <article class="prediction-card">
+                    <p class="card-label">NASA SOH MODEL</p>
+                    <h2>State of Health Prediction</h2>
+                    <p>Enter the battery measurement data below.</p>
+
+                    <form id="soh-form" class="prediction-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="cycle_number">Cycle Number</label>
+                                <input type="number" id="cycle_number" name="cycle_number" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="voltage_mean">Mean Voltage</label>
+                                <input type="number" id="voltage_mean" name="voltage_mean" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duration_seconds">Duration (Seconds)</label>
+                                <input type="number" id="duration_seconds" name="duration_seconds" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="current_mean">Mean Current</label>
+                                <input type="number" id="current_mean" name="current_mean" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature_mean">Mean Temperature</label>
+                                <input type="number" id="temperature_mean" name="temperature_mean" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature_max">Maximum Temperature</label>
+                                <input type="number" id="temperature_max" name="temperature_max" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="measurement_count">Measurement Count</label>
+                                <input type="number" id="measurement_count" name="measurement_count" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="current_max">Maximum Current</label>
+                                <input type="number" id="current_max" name="current_max" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="voltage_max">Maximum Voltage</label>
+                                <input type="number" id="voltage_max" name="voltage_max" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="current_min">Minimum Current</label>
+                                <input type="number" id="current_min" name="current_min" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="voltage_min">Minimum Voltage</label>
+                                <input type="number" id="voltage_min" name="voltage_min" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature_difference">Temperature Difference</label>
+                                <input type="number" id="temperature_difference" name="temperature_difference"
+                                    step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="voltage_difference">Voltage Difference</label>
+                                <input type="number" id="voltage_difference" name="voltage_difference" step="any"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" id="soh-submit-button">
+                            Predict Battery Health
+                        </button>
+
+                    </form>
+
+                    <div id="soh-result" aria-live="polite"></div>
+
+                </article>
+
+            </section>
+
+            <!-- EV Range Page -->
+            <!-- EV Range Page -->
+            <section class="page-section" data-page-section="ev-range">
+
+                <section class="welcome-section">
+                    <p class="eyebrow">RANGE INTELLIGENCE</p>
+                    <h2>EV Driving Range Analysis</h2>
+                    <p>
+                        Estimate electric vehicle driving range using vehicle
+                        specifications and driving conditions.
+                    </p>
+                </section>
+
+                <article class="prediction-card">
+                    <p class="card-label">EV RANGE MODEL</p>
+                    <h2>Driving Range Prediction</h2>
+                    <p>Enter your vehicle and driving information.</p>
+
+                    <form id="ev-form" class="prediction-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="battery_capacity_kWh">Battery Capacity (kWh)</label>
+                                <input type="number" id="battery_capacity_kWh" name="battery_capacity_kWh" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="motor_power_kW">Motor Power (kW)</label>
+                                <input type="number" id="motor_power_kW" name="motor_power_kW" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vehicle_weight_kg">Vehicle Weight (kg)</label>
+                                <input type="number" id="vehicle_weight_kg" name="vehicle_weight_kg" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="drag_coefficient_Cd">Drag Coefficient (Cd)</label>
+                                <input type="number" id="drag_coefficient_Cd" name="drag_coefficient_Cd" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="frontal_area_m2">Frontal Area (m²)</label>
+                                <input type="number" id="frontal_area_m2" name="frontal_area_m2" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rolling_resistance_Cr">Rolling Resistance (Cr)</label>
+                                <input type="number" id="rolling_resistance_Cr" name="rolling_resistance_Cr" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="motor_efficiency_pct">Motor Efficiency (%)</label>
+                                <input type="number" id="motor_efficiency_pct" name="motor_efficiency_pct" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="avg_driving_speed_kmh">Average Speed (km/h)</label>
+                                <input type="number" id="avg_driving_speed_kmh" name="avg_driving_speed_kmh" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ambient_temperature_C">Ambient Temperature (°C)</label>
+                                <input type="number" id="ambient_temperature_C" name="ambient_temperature_C" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ac_usage">AC Usage</label>
+                                <select id="ac_usage" name="ac_usage" required>
+                                    <option value="">Select AC usage</option>
+                                    <option value="0">Off (0)</option>
+                                    <option value="1">On (1)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="terrain_type">Terrain Type</label>
+                                <select id="terrain_type" name="terrain_type" required>
+                                    <option value="">Select terrain</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="traffic_condition">Traffic Condition</label>
+                                <select id="traffic_condition" name="traffic_condition" required>
+                                    <option value="">Select traffic</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="driving_style">Driving Style</label>
+                                <select id="driving_style" name="driving_style" required>
+                                    <option value="">Select driving style</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="passengers">Number of Passengers</label>
+                                <input type="number" id="passengers" name="passengers" step="1" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="battery_age_years">Battery Age (Years)</label>
+                                <input type="number" id="battery_age_years" name="battery_age_years" step="any"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tyre_pressure_deviation_psi">Tyre Pressure Deviation (PSI)</label>
+                                <input type="number" id="tyre_pressure_deviation_psi" name="tyre_pressure_deviation_psi"
+                                    step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city_road_type">City / Road Type</label>
+                                <select id="city_road_type" name="city_road_type" required>
+                                    <option value="">Select city or road</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Expressway">Expressway</option>
+                                    <option value="Ghat_Road">Ghat Road</option>
+                                    <option value="Highway_NH">National Highway</option>
+                                    <option value="Hill_Station">Hill Station</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Rural_Road">Rural Road</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" id="ev-submit-button">
+                            Predict EV Range
+                        </button>
+
+                    </form>
+
+                    <div id="ev-result" aria-live="polite"></div>
+
+                </article>
+
+            </section>
+            <!-- About Project Page -->
+            <section class="page-section" data-page-section="about" hidden>
+
+                <section class="prediction-grid">
+
+                    <article class="prediction-card">
+                        <p class="card-label">MODEL 01 · NASA DATASET</p>
+                        <h2>Battery SOH Model</h2>
+                        <p>Gradient Boosting Regressor</p>
+
+                        <div class="model-metrics">
+                            <div>
+                                <span>MAE</span>
+                                <strong>3.2587</strong>
+                            </div>
+                            <div>
+                                <span>RMSE</span>
+                                <strong>3.6662</strong>
+                            </div>
+                            <div>
+                                <span>R² Score</span>
+                                <strong>0.8688</strong>
+                            </div>
+                        </div>
+                        <p class="metric-note">
+                            Leave-one-battery-out evaluation.
+                        </p>
+                    </article>
+
+                    <article class="prediction-card">
+                        <p class="card-label">MODEL 02 · EV DATASET</p>
+                        <h2>EV Range Model</h2>
+                        <p>Random Forest Regressor</p>
+
+                        <div class="model-metrics">
+                            <div>
+                                <span>MAE</span>
+                                <strong>38.81 km</strong>
+                            </div>
+                            <div>
+                                <span>RMSE</span>
+                                <strong>55.00 km</strong>
+                            </div>
+                            <div>
+                                <span>R² Score</span>
+                                <strong>0.8383</strong>
+                            </div>
+                        </div>
+                        <p class="metric-note">
+                            Evaluation on held-out vehicle models.
+                        </p>
+                    </article>
+
+                </section>
+
+                <p class="performance-disclaimer">
+                    Model metrics represent their respective evaluation datasets
+                    and test procedures. They are not guarantees of real-world
+                    prediction accuracy.
+                </p>
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>BATTERYIQ | Intelligent EV Battery Analytics</p>
+            </footer>
+        </main>
+        </main>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

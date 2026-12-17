@@ -1,0 +1,931 @@
+/* =================================
+   BATTERYIQ - DESIGN SYSTEM
+================================= */
+
+:root {
+    --background: #F5F6F4;
+    --surface: #FFFFFF;
+    --navy: #14283F;
+    --navy-light: #203B56;
+    --teal: #168C88;
+    --text-primary: #192B3C;
+    --text-secondary: #718092;
+    --border: #E5E9EC;
+    --success: #25856B;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(20, 40, 63, 0.05);
+}
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Main Layout */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 32px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand h2 {
+    font-size: 25px;
+    letter-spacing: 1.5px;
+}
+
+.brand h2 span {
+    color: #55C5BC;
+}
+
+.brand p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #A8B7C5;
+    margin-top: 3px;
+}
+
+.navigation {
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #C0CCD7;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #C0CCD7;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+}
+
+.nav-link.active {
+    background: var(--navy-light);
+    color: white;
+}
+
+.nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 3px;
+    border-radius: 5px;
+    background: #55C5BC;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+.sidebar-footer p {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sidebar-footer span {
+    color: #A8B7C5;
+    font-size: 11px;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 38px 45px;
+    min-width: 0;
+}
+
+/* Topbar */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    font-weight: 650;
+    margin-top: 5px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: white;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+    margin: 38px 0 28px;
+}
+
+.welcome-section h2 {
+    font-size: 22px;
+    font-weight: 650;
+}
+
+.welcome-section p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+/* Prediction Cards */
+
+.prediction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.prediction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    box-shadow: var(--shadow);
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+}
+
+.prediction-card h2 {
+    font-size: 20px;
+    margin-top: 14px;
+    font-weight: 650;
+}
+
+.prediction-card>p:not(.card-label) {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    min-height: 42px;
+}
+
+.prediction-card button {
+    margin-top: 23px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.prediction-card button:hover {
+    background: var(--teal);
+}
+
+/* Footer */
+
+.dashboard-footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .navigation {
+        margin-top: 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 24px 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .prediction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   PROFESSIONAL DASHBOARD ENHANCEMENTS
+================================= */
+
+/* Page transitions */
+
+.page-section:not([hidden]) {
+    animation: pageEnter 0.35s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Improved content spacing */
+
+.page-section {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.page-section .welcome-section {
+    margin-top: 32px;
+    margin-bottom: 30px;
+}
+
+/* Interactive cards */
+
+.prediction-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.prediction-card:hover {
+    transform: translateY(-3px);
+    border-color: #CCD9DE;
+    box-shadow: 0 9px 25px rgba(20, 40, 63, 0.08);
+}
+
+/* Improved buttons */
+
+.prediction-card button {
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.prediction-card button:hover {
+    transform: translateY(-1px);
+}
+
+.prediction-card button:focus-visible,
+.nav-link:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* Better mobile navigation */
+
+@media (max-width: 650px) {
+    .navigation {
+        gap: 7px;
+    }
+
+    .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .page-section .welcome-section {
+        margin-top: 25px;
+    }
+
+    .prediction-card {
+        padding: 22px;
+    }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =================================
+   MODEL PERFORMANCE METRICS
+================================= */
+
+.model-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.model-metrics div {
+    background: #F5F7F7;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.model-metrics span {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+.model-metrics strong {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.metric-note {
+    margin-top: 17px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.performance-disclaimer {
+    margin-top: 20px;
+    padding: 15px 18px;
+    background: #EEF3F3;
+    border-left: 3px solid var(--teal);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Mobile metric layout */
+
+@media (max-width: 650px) {
+    .model-metrics {
+        gap: 7px;
+    }
+
+    .model-metrics div {
+        padding: 10px 7px;
+    }
+
+    .model-metrics strong {
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   MOBILE SIDEBAR MENU
+================================= */
+
+/* Hidden on desktop */
+
+.mobile-menu-button {
+    display: none;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+        background: var(--navy-light);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .mobile-menu-button span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: white;
+        border-radius: 3px;
+    }
+
+    .navigation {
+        display: none;
+        width: 100%;
+        margin-top: 5px;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .sidebar.menu-open .navigation {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+    }
+}
+
+/* =================================
+   DASHBOARD SUMMARY CARDS
+================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(20, 40, 63, 0.08);
+}
+
+.summary-card p {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.summary-card h2 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+.summary-card span {
+    display: block;
+    margin-top: 5px;
+    color: var(--teal);
+    font-size: 11px;
+}
+
+@media (max-width: 850px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   BATTERYIQ PREDICTION FORMS
+===================================== */
+
+.prediction-form {
+    margin-top: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(22, 140, 136, 0.10);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+.prediction-form button {
+    min-height: 46px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.prediction-form button:hover {
+    background: var(--teal);
+    transform: translateY(-1px);
+}
+
+.prediction-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Prediction result area */
+
+#soh-result,
+#ev-result {
+    margin-top: 24px;
+}
+
+/* Responsive form layout */
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .prediction-form button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   BATTERYIQ PREDICTION RESULTS
+===================================== */
+
+.prediction-result {
+    margin-top: 20px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+}
+
+.prediction-result h3 {
+    margin: 0 0 14px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.result-value {
+    margin: 0;
+    color: var(--navy);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.result-label {
+    margin: 8px 0 0;
+    color: var(--teal);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.result-error {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #FFF1F0;
+    border: 1px solid #F2C9C5;
+    border-radius: 8px;
+    color: #A33A32;
+    font-size: 0.9rem;
+}
+
+/* =====================================
+   MODEL PERFORMANCE SECTION
+===================================== */
+
+.performance-section {
+    margin-top: 32px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 6px 0;
+    color: var(--navy);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.section-heading>p:last-child {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.performance-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.performance-card h3 {
+    margin: 8px 0 22px;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+}
+
+.metric-item span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.metric-item strong {
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   BATTERYIQ PERFORMANCE CHARTS
+===================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.chart-card {
+    position: relative;
+    min-width: 0;
+    height: 360px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chart-card:first-child {
+    grid-column: 1 / -1;
+}
+
+.chart-card h3 {
+    margin: 8px 0 22px;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100% !important;
+    height: 260px !important;
+    max-height: 260px;
+}
+
+@media (max-width: 650px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card:first-child {
+        grid-column: auto;
+    }
+
+    .chart-card {
+        height: 340px;
+        padding: 18px;
+    }
+
+    .chart-card canvas {
+        height: 250px !important;
+        max-height: 250px;
+    }
+}
+
+/* FIXED CHART CONTAINERS */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    min-height: 0;
+}
+
+.chart-card .chart-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100%;
+}
+
+@media (max-width: 650px) {
+    .chart-container {
+        height: 220px;
+    }
+}
+
+/* =====================================
+   BATTERY HEALTH GAUGE
+===================================== */
+
+.gauge-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 170px;
+    margin: 20px auto 8px;
+}
+
+.prediction-gauge {
+    display: block;
+    width: 100% !important;
+    height: 170px !important;
+    max-height: 170px;
+}
+
+@media (max-width: 650px) {
+    .gauge-wrapper {
+        max-width: 280px;
+        height: 150px;
+    }
+
+    .prediction-gauge {
+        height: 150px !important;
+        max-height: 150px;
+    }
+}
