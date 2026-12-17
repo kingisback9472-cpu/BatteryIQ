@@ -16,3 +16,8 @@ __pycache__/
 
 # Allow only the final NASA model
 !/models/BATTERYIQ_NASA_SOH_Model.pkl
+
+# Accidental or local-only files
+/app/style.css
+/pyvenv.cfg
+/requirement.txt
