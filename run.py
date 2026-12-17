@@ -1,30 +1,25 @@
-from flask import Flask, jsonify
+import os
+from flask import Flask, render_template
+from app.routes import api
 
-# Initialize the BATTERYIQ Flask application
 app = Flask(
     __name__,
     template_folder="app/templates",
     static_folder="app/static"
 )
 
-# Home route
+app.register_blueprint(api)
+
+
 @app.route("/")
-def home():
-    return """
-    <h1>BATTERYIQ</h1>
-    <p>EV Battery Intelligence Platform</p>
-    <p>Backend is running successfully.</p>
-    """
+def dashboard():
+    return render_template("index.html")
 
-# Health check route
-@app.route("/health")
-def health():
-    return jsonify({
-        "project": "BATTERYIQ",
-        "status": "running",
-        "message": "Backend is healthy"
-    })
 
-# Start the application
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )

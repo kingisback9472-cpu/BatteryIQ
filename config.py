@@ -17,10 +17,11 @@ EV_MODEL_PATH = os.path.join(
     MODEL_DIR,
     "BATTERYIQ_EV_Range_Model.pkl"
 )
+EV_MODEL_URL = "https://github.com/kingisback9472-cpu/BatteryIQ/releases/download/v1.0.0/BATTERYIQ_EV_Range_Model.pkl"
 
 SECRET_KEY = os.environ.get(
     "BATTERYIQ_SECRET_KEY",
     "batteryIQ-local-development-key"
 )
 
-DEBUG = True
+DEBUG = False
